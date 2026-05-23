@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Security Quiz</title>
+ 
+<style>
+ 
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0f172a;
+    color:white;
+}
+ 
+/* ---------- COVER PAGE ---------- */
+ 
+#coverPage{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:linear-gradient(to right,#0f172a,#1e293b);
+}
+ 
+.cover-box{
+    background:#111827;
+    padding:40px;
+    border-radius:15px;
+    width:70%;
+    box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+ 
+.cover-box h1{
+    font-size:45px;
+    color:#38bdf8;
+}
+ 
+.cover-box h2{
+    color:#facc15;
+}
+ 
+.cover-box p{
+    font-size:20px;
+    line-height:35px;
+}
+ 
+/* ---------- QUIZ PAGE ---------- */
+ 
+#quizPage{
+    display:none;
+    padding:20px;
+    background:#f4f4f4;
+    color:black;
+    min-height:100vh;
+}
+ 
+.quiz-box{
+    background:white;
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+ 
+.correct{
+    background:#d1fae5;
+}
+ 
+.wrong{
+    background:#fee2e2;
+}
+ 
+button{
+    padding:12px 25px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+ 
+button:hover{
+    background:#1d4ed8;
+}
+ 
+/* ---------- RESULT PAGE ---------- */
+ 
+#resultPage{
+    display:none;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:linear-gradient(to right,#111827,#1e3a8a);
+}
+ 
+.result-box{
+    background:white;
+    color:black;
+    padding:40px;
+    border-radius:15px;
+    width:60%;
+}
+ 
+.result-box h1{
+    color:#2563eb;
+}
+ 
+#finalScore{
+    font-size:35px;
+    color:green;
+    font-weight:bold;
+}
+ 
+</style>
+</head>
+ 
+<body>
+ 
+<!-- ================= COVER PAGE ================= -->
+ 
+<div id="coverPage">
+ 
+    <div class="cover-box">
+ 
+        <h1>CYBER SECURITY QUIZ</h1>
+ 
+        <h2>Presentation Project</h2>
+ 
+        <p>
+            Presented By:<br>
+            Javeria Shahid<br>
+            Abeera Fatima
+        </p>
+ 
+        <p>
+            Topic: Introduction to Cyber Security
+        </p>
+ 
+        <button onclick="startQuiz()">Start Quiz</button>
+ 
+    </div>
+ 
+</div>
+ 
+<!-- ================= QUIZ PAGE ================= -->
+ 
+<div id="quizPage">
+ 
+<h1>Cyber Security Quiz</h1>
+ 
+<form>
+ 
+<!-- Q1 -->
+<div class="quiz-box" id="q1box">
+<h3>1. What does VPN stand for?</h3>
+ 
+<input type="radio" name="q1" onclick="check(1,'a')"> Virtual Private Network <br>
+<input type="radio" name="q1" onclick="check(1,'b')"> Visual Program Network <br>
+<input type="radio" name="q1" onclick="check(1,'c')"> Virtual Public Node <br>
+</div>
+ 
+<!-- Q2 -->
+<div class="quiz-box" id="q2box">
+<h3>2. Which one is a strong password?</h3>
+ 
+<input type="radio" name="q2" onclick="check(2,'a')"> 123456 <br>
+<input type="radio" name="q2" onclick="check(2,'b')"> password <br>
+<input type="radio" name="q2" onclick="check(2,'c')"> My@Secure9 <br>
+</div>
+ 
+<!-- Q3 -->
+<div class="quiz-box" id="q3box">
+<h3>3. What is phishing?</h3>
+ 
+<input type="radio" name="q3" onclick="check(3,'a')"> Fishing in water <br>
+<input type="radio" name="q3" onclick="check(3,'b')"> Online scam to steal data <br>
+<input type="radio" name="q3" onclick="check(3,'c')"> Antivirus software <br>
+</div>
+ 
+<!-- Q4 -->
+<div class="quiz-box" id="q4box">
+<h3>4. Which software protects computer from viruses?</h3>
+ 
+<input type="radio" name="q4" onclick="check(4,'a')"> Antivirus <br>
+<input type="radio" name="q4" onclick="check(4,'b')"> Paint <br>
+<input type="radio" name="q4" onclick="check(4,'c')"> Calculator <br>
+</div>
+ 
+<!-- Q5 -->
+<div class="quiz-box" id="q5box">
+<h3>5. Hackers try to ___ information.</h3>
+ 
+<input type="radio" name="q5" onclick="check(5,'a')"> Protect <br>
+<input type="radio" name="q5" onclick="check(5,'b')"> Steal <br>
+<input type="radio" name="q5" onclick="check(5,'c')"> Print <br>
+</div>
+ 
+<!-- Q6 -->
+<div class="quiz-box" id="q6box">
+<h3>6. Which one is safe?</h3>
+ 
+<input type="radio" name="q6" onclick="check(6,'a')"> Sharing password <br>
+<input type="radio" name="q6" onclick="check(6,'b')"> Clicking unknown links <br>
+<input type="radio" name="q6" onclick="check(6,'c')"> Using two-factor authentication <br>
+</div>
+ 
+<!-- Q7 -->
+<div class="quiz-box" id="q7box">
+<h3>7. What does OTP mean?</h3>
+ 
+<input type="radio" name="q7" onclick="check(7,'a')"> One Time Password <br>
+<input type="radio" name="q7" onclick="check(7,'b')"> Online Text Program <br>
+<input type="radio" name="q7" onclick="check(7,'c')"> Open Transfer Password <br>
+</div>
+ 
+<!-- Q8 -->
+<div class="quiz-box" id="q8box">
+<h3>8. Which device spreads internet to devices?</h3>
+ 
+<input type="radio" name="q8" onclick="check(8,'a')"> Router <br>
+<input type="radio" name="q8" onclick="check(8,'b')"> Keyboard <br>
+<input type="radio" name="q8" onclick="check(8,'c')"> Mouse <br>
+</div>
+ 
+<!-- Q9 -->
+<div class="quiz-box" id="q9box">
+<h3>9. Which one is malware?</h3>
+ 
+<input type="radio" name="q9" onclick="check(9,'a')"> Virus <br>
+<input type="radio" name="q9" onclick="check(9,'b')"> Chrome <br>
+<input type="radio" name="q9" onclick="check(9,'c')"> Word <br>
+</div>
+ 
+<!-- Q10 -->
+<div class="quiz-box" id="q10box">
+<h3>10. Cyber security is used to ___ systems.</h3>
+ 
+<input type="radio" name="q10" onclick="check(10,'a')"> Damage <br>
+<input type="radio" name="q10" onclick="check(10,'b')"> Protect <br>
+<input type="radio" name="q10" onclick="check(10,'c')"> Delete <br>
+</div>
+ 
+<button type="button" onclick="finishQuiz()">Finish Quiz</button>
+ 
+</form>
+ 
+</div>
+ 
+<!-- ================= RESULT PAGE ================= -->
+ 
+<div id="resultPage">
+ 
+    <div class="result-box">
+ 
+        <h1>Quiz Finished</h1>
+ 
+        <p>Your Score:</p>
+ 
+        <div id="finalScore"></div>
+ 
+    </div>
+ 
+</div>
+ 
+<script>
+ 
+let score = 0;
+let answered = {};
+ 
+// correct answers
+let answers = {
+1:'a',
+2:'c',
+3:'b',
+4:'a',
+5:'b',
+6:'c',
+7:'a',
+8:'a',
+9:'a',
+10:'b'
+};
+ 
+// start quiz
+function startQuiz(){
+ 
+    document.getElementById("coverPage").style.display="none";
+    document.getElementById("quizPage").style.display="block";
+ 
+}
+ 
+// check answers
+function check(q, ans){
+ 
+let box = document.getElementById("q"+q+"box");
+ 
+if(!answered[q]){
+ 
+    if(ans == answers[q]){
+ 
+        box.classList.add("correct");
+        score++;
+ 
+    }
+    else{
+ 
+        box.classList.add("wrong");
+ 
+    }
+ 
+    answered[q] = true;
+}
+ 
+}
+ 
+// finish quiz
+function finishQuiz(){
+ 
+    document.getElementById("quizPage").style.display="none";
+    document.getElementById("resultPage").style.display="flex";
+ 
+    document.getElementById("finalScore").innerHTML =
+    score + " / 10";
+ 
+}
+ 
+</script>
+ 
+</body>
+</html>
+ 
